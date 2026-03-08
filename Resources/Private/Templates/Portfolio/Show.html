@@ -1,0 +1,66 @@
+{namespace pm=Lanius\Portfolioman\ViewHelpers}
+
+
+<article class="portfolio-detail">
+
+    <!-- HERO IMAGE -->
+    <f:if condition="{portfolio.images}">
+        <f:for each="{portfolio.images}" as="image" iteration="iterator">
+            <f:if condition="{iterator.isFirst}">
+                <div class="portfolio-hero">
+                    <picture>
+                        <source media="(min-width: 1200px)"
+                                srcset="{f:uri.image(image:image, width:1600)}">
+                        <source media="(min-width: 768px)"
+                                srcset="{f:uri.image(image:image, width:1200)}">
+                        <img src="{f:uri.image(image:image, width:800)}"
+                             alt="{portfolio.title}"
+                             class="portfolio-hero-image"
+                             loading="eager">
+                    </picture>
+
+                    <div class="portfolio-hero-overlay">
+                        <h1>{portfolio.title}</h1>
+                    </div>
+                </div>
+            </f:if>
+        </f:for>
+    </f:if>
+
+    <f:link.action action="index" class="portfolio-back">
+    Zurück zur Übersicht
+</f:link.action>
+
+
+    <!-- INTRO -->
+    <div class="portfolio-container">
+
+        <f:if condition="{portfolio.shortDescription}">
+            <div class="portfolio-intro">
+                <f:format.html>{portfolio.shortDescription}</f:format.html>
+            </div>
+        </f:if>
+
+        <!-- Kategorien -->
+        <f:if condition="{portfolio.categories}">
+            <div class="portfolio-categories">
+                <f:for each="{portfolio.categories}" as="category">
+                    <span class="portfolio-category">
+                        {category.title}
+                    </span>
+                </f:for>
+            </div>
+        </f:if>
+
+        <!-- Content Elements -->
+        <f:for each="{portfolio.contentElements}" as="element">
+            <f:cObject
+                typoscriptObjectPath="tt_content"
+                data="{element}"
+            />
+        </f:for>
+
+    </div>
+
+</article>
+

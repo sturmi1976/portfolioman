@@ -1,0 +1,15 @@
+routeEnhancers:
+  PortfolioPlugin:
+    type: Extbase
+    extension: Portfolioman
+    plugin: Portfolio
+    routes:
+      - routePath: '/portfolio/{portfolio_slug}'
+        _controller: 'Portfolio::show'
+        _arguments:
+          portfolio_slug: portfolio
+    aspects:
+      portfolio_slug:
+        type: PersistedAliasMapper
+        tableName: tx_portfolioman_domain_model_portfolio
+        routeFieldName: slug

@@ -1,0 +1,14 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Lanius\Portfolioman\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Domain/Model/*'
+
+  Lanius\Portfolioman\PageTitle\TitleTag:
+    autowire: true
+    autoconfigure: true
+    public: true

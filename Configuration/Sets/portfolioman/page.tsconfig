@@ -1,0 +1,11 @@
+# Portfolio Content Elements im Listenmodul ausblenden
+mod.web_list.hideTables := addToList(tt_content)
+
+# Optional: Parent Feld in Listenansicht anzeigen
+mod.web_list.table.tt_content {
+    listFields := addToList(header,CType,sorting)
+    hideFields := addToList(tx_portfolioman_parent)
+}
+
+# Optional: Nur Content Elemente mit Parent anzeigen
+mod.web_list.filter.tt_content = tx_portfolioman_parent!=0

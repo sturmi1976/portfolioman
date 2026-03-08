@@ -1,0 +1,36 @@
+<f:if condition="{portfolio.images}">
+    <f:for each="{portfolio.images}" as="image" iteration="iterator">
+        <f:if condition="{iterator.isFirst}">
+            <picture>
+                <f:image
+                    image="{image}"
+                    treatIdAsReference="1"
+                    width="1200"
+                    class="portfolio-image img-fluid"
+                    additionalAttributes="{
+                        srcset: '
+                            {f:uri.image(image:image, width:800)} 800w,
+                            {f:uri.image(image:image, width:1200)} 1200w,
+                            {f:uri.image(image:image, width:1600)} 1600w'
+                    }"
+                />
+            </picture>
+        </f:if>
+    </f:for>
+</f:if>
+
+<f:comment>
+<div class="portfolio-overlay">
+
+    <h3 class="portfolio-title">
+        {portfolio.title}
+    </h3>
+
+    <div class="portfolio-description">
+        <f:format.html>
+            {portfolio.shortDescription -> f:format.crop(maxCharacters: 200)}
+        </f:format.html>
+    </div>
+
+</div>
+</f:comment>

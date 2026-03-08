@@ -1,0 +1,37 @@
+<f:if condition="{settings.cat_menu}">
+    <div class="portfolio-filter mb-4 text-center">
+        <f:render partial="Portfolio/Categorymenu" arguments="{categories: categories}" />
+    </div>
+</f:if>
+
+<div class="portfolio-grid shuffle-container">
+
+    <f:for each="{references}" as="reference">
+
+        <div class="portfolio-item shuffle-item" data-groups='{reference.portfolio.shuffleGroups}'>
+
+            <f:if condition="{reference.portfolio.hasDetailPage}">
+                <f:then>
+
+                    <f:link.action action="show"
+                                    arguments="{portfolio: reference.portfolio}">
+                        <f:render partial="Portfolio/Item"
+                                  arguments="{portfolio: reference.portfolio}" />
+                    </f:link.action>
+
+                </f:then>
+
+                <f:else>
+                    <f:render partial="Portfolio/Item"
+                              arguments="{portfolio: reference.portfolio}" />
+                </f:else>
+            </f:if>
+
+        </div>
+
+    </f:for>
+
+</div>
+
+
+

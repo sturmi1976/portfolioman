@@ -1,0 +1,12 @@
+<f:asset.script identifier="SchemaPortfolio_{portfolio.uid}" additionalAttributes="{type:'application/ld+json'}">
+{
+    "@context": "https://schema.org",
+    "@type": "Project",
+    "name": <f:format.json>{portfolio.title}</f:format.json>,
+    "description": <f:format.json>{portfolio.shortDescription -> f:format.stripTags()}</f:format.json>,
+    "url": <f:format.json>{f:uri.page(pageUid: page.uid, absolute: 1)}</f:format.json>,
+    "datePublished": <f:format.json>{portfolio.crdate -> f:format.date(format:'c')}</f:format.json>,
+    "dateModified": <f:format.json>{portfolio.tstamp -> f:format.date(format:'c')}</f:format.json>,
+    "image": [<f:for each="{portfolio.images}" as="image" iteration="i">"{f:uri.image(image:image, absolute:1)}"<f:if condition="{!i.isLast}">,</f:if></f:for>]
+}
+</f:asset.script>

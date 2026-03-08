@@ -1,0 +1,48 @@
+categories:
+  Portfolioman:
+    label: 'Portfolioman'           # Hauptkategorie
+  Portfolioman.templates:
+    label: 'Templates'                     # Unterkategorie Templates
+    parent: Portfolioman
+  Portfolioman.pages:
+    label: 'Pages'                         # Unterkategorie Pages
+    parent: Portfolioman
+  Portfolioman.uids:
+    label: 'Page Uids and folder'
+    parent: Portfolioman
+
+settings:
+  portfolioman.templateRootPath:
+    label: 'Templates'                     # Label für das Feld
+    category: Portfolioman.templates             # Kategorie zuordnen
+    description: 'Path to template root'   # Beschreibung
+    type: string                           # Datentyp
+    default: 'EXT:portfolio/Resources/Private/Templates/'  # Standardwert
+
+  portfolioman.partialRootPath:
+    label: 'Partials'
+    category: Portfolioman.templates
+    description: 'Path to partial root'
+    type: string
+    default: 'EXT:portfolioman/Resources/Private/Partials/'
+
+  portfolioman.layoutRootPath:
+    label: 'Layouts'
+    category: Portfolioman.templates
+    description: 'Path to layout root'
+    type: string
+    default: 'EXT:portfolioman/Resources/Private/Layouts/'
+
+  portfolioman.pid:
+    label: 'Storage folder'
+    category: Portfolioman.uids
+    description: 'The uid of storage folder'
+    type: string
+    default: '0'
+
+  portfolioman.uid:
+    label: 'Uid of Portfolio Page'
+    category: Portfolioman.uids
+    description: 'The uid of Portfolio Page (Frontend Plugin)'
+    type: string
+    default: '0'

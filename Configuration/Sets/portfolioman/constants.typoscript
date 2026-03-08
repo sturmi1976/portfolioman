@@ -1,0 +1,10 @@
+plugin.tx_portfolioman_portfolio {
+    view {
+        templateRootPath = EXT:portfolioman/Resources/Private/Templates/
+        partialRootPath = EXT:portfolioman/Resources/Private/Partials/
+        layoutRootPath = EXT:portfolioman/Resources/Private/Layouts/
+    }
+    persistence {
+        storagePid = {$portfolioman.pid} 
+    }
+}

@@ -1,0 +1,34 @@
+plugin.tx_portfolioman_portfolio {
+    view {
+        templateRootPaths.0 = EXT:portfolioman/Resources/Private/Templates/
+        templateRootPaths.10 = {$plugin.tx_portfolioman_portfolio.view.templateRootPath}
+        partialRootPaths.0 = EXT:portfolioman/Resources/Private/Partials/
+        partialRootPaths.10 = {$plugin.tx_portfolioman_portfolio.view.partialRootPath}
+        layoutRootPaths.0 = EXT:portfolioman/Resources/Private/Layouts/
+        layoutRootPaths.10 = {$plugin.tx_portfolioman_portfolio.view.layoutRootPath}
+    }
+    persistence {
+        storagePid = {$portfolioman.pid} 
+    }
+}
+
+
+
+
+
+config {
+  pageTitleProviders {
+    portfolioman {
+      provider = Lanius\Portfolioman\PageTitle\TitleTag
+      before = record
+    }
+  }
+}
+
+
+
+page.includeCSS {
+    portfolio-detail = EXT:portfolioman/Resources/Public/Css/portfolio-detail.css
+}
+
+

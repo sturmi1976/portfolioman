@@ -1,0 +1,10 @@
+<button class="filter-btn active" data-filter="all">
+        Alle
+    </button>
+
+    <f:for each="{categories}" as="category">
+        <button class="filter-btn"
+                data-filter="group_{category.uid}">
+            {category.title}
+        </button>
+    </f:for>

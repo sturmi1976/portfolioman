@@ -1,0 +1,28 @@
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <sheetTitle>
+                    Sheet Title
+                </sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.cat_menu>
+                        <label>Kategorie-Menu anzeigen</label>
+                        <onChange>reload</onChange>
+                        <config>
+                            <type>check</type>
+                        </config>
+                    </settings.cat_menu>
+                    <settings.animation>
+                        <label>Animation zur Sortierung aktivieren</label>
+                        <displayCond>FIELD:settings.cat_menu:=:1</displayCond>
+                        <config>
+                            <type>check</type>
+                        </config>
+                    </settings.animation>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

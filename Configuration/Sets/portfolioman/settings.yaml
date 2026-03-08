@@ -1,0 +1,5 @@
+portfolioman:
+  view:
+    templateRootPath: 'EXT:portfolioman/Resources/Private/Templates/'
+    partialRootPath: 'EXT:portfolioman/Resources/Private/Partials/'
+    layoutRootPath: 'EXT:portfolioman/Resources/Private/Layouts/'
