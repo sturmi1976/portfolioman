@@ -16,15 +16,19 @@ final class Portfolio extends AbstractEntity
     protected string $shortDescription = '';
     protected string $seoTitle = '';
 
-    /**
- * @var int
- */
-protected int $crdate = 0;
+    protected string $metaDescription = '';
+    protected string $metaKeywords = '';
+    protected bool $robots = false;
 
-/**
- * @var int
- */
-protected int $tstamp = 0;
+    /**
+     * @var int
+     */
+    protected int $crdate = 0;
+
+    /**
+     * @var int
+     */
+    protected int $tstamp = 0;
 
     /**
      * @var ObjectStorage<FileReference>
@@ -70,25 +74,58 @@ protected int $tstamp = 0;
     }
 
 
+
+    public function getMetaDescription(): string
+    {
+        return $this->metaDescription;
+    }
+
+    public function setMetaDescription(string $metaDescription): void
+    {
+        $this->metaDescription = $metaDescription;
+    }
+
+
+    public function getMetaKeywords(): string
+    {
+        return $this->metaKeywords;
+    }
+
+    public function setMetaKeywords(string $metaKeywords): void
+    {
+        $this->metaKeywords = $metaKeywords;
+    }
+
+    public function isRobots(): bool
+    {
+        return $this->robots;
+    }
+
+    public function setRobots(bool $robots): void
+    {
+        $this->robots = $robots;
+    }
+
+
     public function getCrdate(): int
-{
-    return $this->crdate;
-}
+    {
+        return $this->crdate;
+    }
 
-public function setCrdate(int $crdate): void
-{
-    $this->crdate = $crdate;
-}
+    public function setCrdate(int $crdate): void
+    {
+        $this->crdate = $crdate;
+    }
 
-public function getTstamp(): int
-{
-    return $this->tstamp;
-}
+    public function getTstamp(): int
+    {
+        return $this->tstamp;
+    }
 
-public function setTstamp(int $tstamp): void
-{
-    $this->tstamp = $tstamp;
-}
+    public function setTstamp(int $tstamp): void
+    {
+        $this->tstamp = $tstamp;
+    }
 
 
     protected string $shuffleGroups = '';

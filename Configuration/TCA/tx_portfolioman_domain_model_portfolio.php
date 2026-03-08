@@ -29,7 +29,7 @@ return [
                 --div--;Details,
                     has_detail_page,content_elements,
                 --div--;SEO,
-                    seo_title, meta_description, meta_keywords,
+                    seo_title, meta_description, meta_keywords, robots,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:language,
                     --palette--;;language,
                 --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
@@ -140,13 +140,13 @@ return [
         'meta_description' => [
             'exclude' => true,
             'label' => 'Meta Description',
-                'config' => [
+            'config' => [
                 'type' => 'text',
                 'rows' => 3,
                 'max' => 160,
                 'renderType' => 'metaCounterField',
                 'eval' => 'trim',
-        ],
+            ],
         ],
         'meta_keywords' => [
             'exclude' => true,
@@ -154,6 +154,13 @@ return [
             'config' => [
                 'type' => 'input',
                 'eval' => 'trim',
+            ],
+        ],
+        'robots' => [
+            'exclude' => true,
+            'label' => 'Von Suchmaschinen ausschließen',
+            'config' => [
+                'type' => 'check',
             ],
         ],
     ],

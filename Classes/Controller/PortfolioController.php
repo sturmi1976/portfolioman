@@ -13,6 +13,7 @@ namespace Lanius\Portfolioman\Controller;
 
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Page\AssetCollector;
+use TYPO3\CMS\Core\MetaTag\MetaTagManagerRegistry;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -99,6 +100,22 @@ class PortfolioController extends ActionController
             $this->titleProvider->setTitle($portfolio->getSeoTitle());
         } else {
             $this->titleProvider->setTitle($portfolio->getTitle());
+        }
+
+        if (null !== $portfolio->getMetaDescription()) {
+            $metaTag = GeneralUtility::makeInstance(MetaTagManagerRegistry::class)->getManagerForProperty('description');
+            $metaTag->addProperty('description', $portfolio->getMetaDescription());
+        }
+        if (null !== $portfolio->getMetaKeywords()) {
+            $metaTag = GeneralUtility::makeInstance(MetaTagManagerRegistry::class)->getManagerForProperty('keywords');
+            $metaTag->addProperty('keywords', $portfolio->getMetaKeywords());
+        }
+        if ($portfolio->isRobots()) {
+            $metaTag = GeneralUtility::makeInstance(MetaTagManagerRegistry::class)->getManagerForProperty('robots');
+            $metaTag->addProperty('robots', 'noindex,nofollow');
+        } else {
+            $metaTag = GeneralUtility::makeInstance(MetaTagManagerRegistry::class)->getManagerForProperty('robots');
+            $metaTag->addProperty('robots', 'index,follow');
         }
 
         $portfolio->setContentElements(
