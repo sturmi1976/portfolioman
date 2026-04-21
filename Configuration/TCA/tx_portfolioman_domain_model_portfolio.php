@@ -121,11 +121,34 @@ return [
             'config' => [
                 'type' => 'inline',
                 'foreign_table' => 'tt_content',
+
+                // 🔥 WICHTIG
                 'foreign_field' => 'tx_portfolioman_parent',
+
+                // sorgt für richtige Sortierung
                 'foreign_sortby' => 'sorting',
+
+                // 🔥 GANZ WICHTIG → ohne das knallt es oft
+                'foreign_table_where' => 'AND tt_content.pid=###CURRENT_PID###',
+
                 'maxitems' => 9999,
+
                 'appearance' => [
                     'useSortable' => true,
+                    'collapseAll' => false,
+                    'expandSingle' => true,
+                    'newRecordLinkAddTitle' => true,
+                ],
+
+                // 🔥 sorgt dafür, dass TYPO3 weiß, was es anlegen soll
+                'overrideChildTca' => [
+                    'columns' => [
+                        'CType' => [
+                            'config' => [
+                                'default' => 'text', // oder dein eigenes CType
+                            ],
+                        ],
+                    ],
                 ],
             ],
         ],

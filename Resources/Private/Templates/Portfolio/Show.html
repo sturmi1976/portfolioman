@@ -1,47 +1,42 @@
-{namespace pm=Lanius\Portfolioman\ViewHelpers}
-
-
 <article class="portfolio-detail">
 
-    <!-- HERO IMAGE -->
-    <f:if condition="{portfolio.images}">
-        <f:for each="{portfolio.images}" as="image" iteration="iterator">
-            <f:if condition="{iterator.isFirst}">
-                <div class="portfolio-hero">
-                    <picture>
-                        <source media="(min-width: 1200px)"
-                                srcset="{f:uri.image(image:image, width:1600)}">
-                        <source media="(min-width: 768px)"
-                                srcset="{f:uri.image(image:image, width:1200)}">
-                        <img src="{f:uri.image(image:image, width:800)}"
-                             alt="{portfolio.title}"
-                             class="portfolio-hero-image"
-                             loading="eager">
-                    </picture>
+    <f:link.page pageUid="{settings.pageUidList}" class="portfolio-back">
+        Zurück zur Übersicht
+    </f:link.page>
 
-                    <div class="portfolio-hero-overlay">
-                        <h1>{portfolio.title}</h1>
-                    </div>
-                </div>
-            </f:if>
-        </f:for>
-    </f:if>
-
-    <f:link.action action="index" class="portfolio-back">
-    Zurück zur Übersicht
-</f:link.action>
-
-
-    <!-- INTRO -->
     <div class="portfolio-container">
 
-        <f:if condition="{portfolio.shortDescription}">
-            <div class="portfolio-intro">
-                <f:format.html>{portfolio.shortDescription}</f:format.html>
+        <!-- HERO / IMAGE GRID -->
+        <f:if condition="{portfolio.images}">
+            <div class="portfolio-gallery">
+                <f:for each="{portfolio.images}" as="image" iteration="iterator">
+                    <figure class="portfolio-gallery-item {f:if(condition: iterator.isFirst, then: 'is-main')}">
+                        <picture>
+                            <source media="(min-width: 1200px)"
+                                    srcset="{f:uri.image(image:image, width:1600)}">
+                            <source media="(min-width: 768px)"
+                                    srcset="{f:uri.image(image:image, width:1200)}">
+                            <img src="{f:uri.image(image:image, width:800)}"
+                                 alt="{portfolio.title}"
+                                 loading="lazy">
+                        </picture>
+                    </figure>
+                </f:for>
             </div>
         </f:if>
 
-        <!-- Kategorien -->
+        <!-- TITLE + INTRO -->
+        <header class="portfolio-header">
+            <h1>{portfolio.title}</h1>
+
+            <f:if condition="{portfolio.shortDescription}">
+                <div class="portfolio-intro">
+                    <f:format.html>{portfolio.shortDescription}</f:format.html>
+                </div>
+            </f:if>
+        </header>
+
+        <!-- CATEGORIES -->
         <f:if condition="{portfolio.categories}">
             <div class="portfolio-categories">
                 <f:for each="{portfolio.categories}" as="category">
@@ -52,15 +47,123 @@
             </div>
         </f:if>
 
-        <!-- Content Elements -->
-        <f:for each="{portfolio.contentElements}" as="element">
-            <f:cObject
-                typoscriptObjectPath="tt_content"
-                data="{element}"
-            />
-        </f:for>
+        <!-- CONTENT ELEMENTS -->
+        <div class="portfolio-content">
+            <f:for each="{portfolio.contentElements}" as="element">
+                <f:cObject
+                    typoscriptObjectPath="tt_content"
+                    table="tt_content"
+                    data="{element}"
+                />
+            </f:for>
+        </div>
 
     </div>
-
 </article>
 
+
+
+
+<style>
+    .portfolio-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* BACK LINK */
+.portfolio-back {
+    display: inline-block;
+    margin: 20px 0;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.portfolio-back:hover {
+    color: #000;
+}
+
+/* HEADER */
+.portfolio-header {
+    margin: 20px 0 30px;
+}
+
+.portfolio-header h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 0 0 15px;
+}
+
+/* INTRO */
+.portfolio-intro {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* CATEGORY TAGS */
+.portfolio-categories {
+    margin: 20px 0 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.portfolio-category {
+    background: #f2f2f2;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #333;
+}
+
+/* IMAGE GALLERY */
+.portfolio-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.portfolio-gallery-item {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f5f5f5;
+}
+
+.portfolio-gallery-item img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* erstes Bild größer */
+.portfolio-gallery-item.is-main {
+    grid-row: span 2;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .portfolio-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-gallery-item.is-main {
+        grid-row: auto;
+    }
+
+    .portfolio-header h1 {
+        font-size: 26px;
+    }
+}
+
+/* CONTENT AREA */
+.portfolio-content {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+</style>
